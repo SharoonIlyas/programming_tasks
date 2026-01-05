@@ -1,5 +1,5 @@
 from django.urls import path
-from .user_views import register, login
+from .user_views import register, login, delete_user
 from .qr_views import generate_qr_code, validate_attendance
 from .attendance_views import present_attendance
 from django.views.generic import RedirectView
@@ -7,7 +7,8 @@ from .student_views import *
 
 urlpatterns = [
     path('register/', register, name='register'),
-    path('login/', login, name='login'),    
+    path('login/', login, name='login'),
+    path('delete/', delete_user, name='delete_user'),    
 
     #admin dashboard
     path('addstudent/', add_student, name='add_student'),
